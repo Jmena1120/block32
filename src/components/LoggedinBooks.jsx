@@ -12,16 +12,21 @@ async function getBooks(){
 
     setBooks(result)
 }
-function handleReservation(bookId) {
-    console.log("Book reserved with ID:", bookId);
-    setIsReserved(true);
-getBooks()
-}
- function handleReservation(bookId) {
-    console.log("Book reserved with ID:", bookId);
-    setIsReserved(true);
-},[])
 
+  getBooks()
+
+},[])
+async function handleReservation(bookId) {
+    console.log("Book reserved with ID:", bookId);
+    setIsReserved(true);
+  
+const response= await fetch ("https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/reservations",{
+  method: "POST",
+  headers: {"Content-Type": "application/json",
+  Authorization:`Bearer `}
+})
+    const result= await response.json()
+}
 return(
 <>
 {books && (
